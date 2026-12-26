@@ -1094,5 +1094,103 @@ badges(); route();
 })();
 
 </script>
+<script>
+/* ══════════ ANALYTICS — every click, every impression, every in-page route (GA4: G-LZD5J1HCC9) ══════════
+   Events (all carry page_variant and page_route):
+   ui_click         every click on a link, button, card or interactive element — click_label, click_type, section, link_url, outbound
+   item_impression  a card, product, case, slide or tab seen for the first time (half visible for 0.8s) — item_id, item_label, section
+   section_view     a page section seen for the first time — section
+   scroll_depth     25 / 50 / 75 / 100% of the page
+   page_view        sent again whenever an in-page route (#/...) changes
+   Existing named events (case_study_open, prototype_open, deck_view, lead_submitted …) keep firing as before. */
+(function(){
+  if (window.__pgAnalytics) return; window.__pgAnalytics = 1;
+  var VARIANT = 'myntra';
+  function send(name, params){
+    if (typeof gtag === 'undefined') return;
+    var p = { page_variant: VARIANT, page_route: location.hash || '/' };
+    for (var k in params) if (params[k] !== undefined && params[k] !== '') p[k] = params[k];
+    gtag('event', name, p);
+  }
+  window.pgTrack = send;
+  if (typeof gtag !== 'undefined') gtag('set', { page_variant: VARIANT });
+  var clean = function(s, n){ return String(s || '').replace(/\s+/g, ' ').trim().slice(0, n || 90); };
+  var sectionOf = function(el){
+    var s = el.closest('[data-sec], section[id], header, footer, nav, aside, .modal, .dkv, main');
+    if (!s) return '';
+    return s.dataset && s.dataset.sec || s.id || (s.classList.contains('modal') ? 'case_sheet' : s.classList.contains('dkv') ? 'deck_viewer' : s.tagName.toLowerCase());
+  };
+  var labelOf = function(el){
+    return clean(el.getAttribute('data-track') || el.getAttribute('aria-label') || (el.querySelector && (el.querySelector('h1,h2,h3,h4,b') || {}).textContent) || el.textContent || el.getAttribute('title') || el.value);
+  };
+
+  /* clicks */
+  var CLICKABLE = 'a, button, [role="button"], [role="tab"], [role="radio"], [data-open], [data-track], [data-ev], summary, label, input[type="checkbox"], select, .pc, .toy, .pol, .cv3, .slide, .brand, .cat';
+  document.addEventListener('click', function(e){
+    var el = e.target.closest && e.target.closest(CLICKABLE); if (!el) return;
+    var href = el.href || (el.closest('a') || {}).href || '';
+    var outbound = href && /^https?:/i.test(href) && new URL(href, location.href).host !== location.host;
+    send('ui_click', {
+      click_label: labelOf(el), click_type: el.tagName.toLowerCase() + (el.classList[0] ? '.' + el.classList[0] : ''),
+      click_id: el.dataset ? (el.dataset.open || el.dataset.id || el.dataset.s || el.dataset.toy || el.dataset.v || '') : '',
+      section: sectionOf(el), link_url: href ? clean(href, 200) : '', outbound: outbound ? 'yes' : 'no'
+    });
+  }, true);
+  document.addEventListener('submit', function(e){ send('ui_submit', { form_id: e.target.id || 'form', section: sectionOf(e.target) }); }, true);
+
+  /* impressions */
+  var ITEMS = '[data-open], a[href^="#/p/"], .cv3, .cv2, .wt, .crow, .pc, .brand, .cat, .slide, .spot-tabs button, .show-list button, .imB .p, .toy, .xp-row, .hob, .sc, .bt, .irow, .bb, [role="tab"]';
+  var seen = {}, timers = new WeakMap();
+  var keyOf = function(el){
+    var a = el.getAttribute('href'); var id = el.dataset && (el.dataset.open || el.dataset.id || el.dataset.i);
+    return (el.matches('section[id],[data-sec]') ? 'sec:' : 'item:') + (id || a || labelOf(el)).slice(0, 120);
+  };
+  var sio = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){
+    es.forEach(function(en){ if (!en.isIntersecting) return; var el = en.target, k = 'sec:' + (el.dataset.sec || el.id) + '|' + (location.hash || '/');
+      if (!seen[k]){ seen[k] = 1; send('section_view', { section: el.dataset.sec || el.id }); } sio.unobserve(el); });
+  }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 }) : null;
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      var el = en.target;
+      if (en.isIntersecting){
+        timers.set(el, setTimeout(function(){
+          var k = keyOf(el) + '|' + (location.hash || '/'); if (seen[k]) return; seen[k] = 1;
+          if (el.matches('section[id],[data-sec]')) send('section_view', { section: el.dataset.sec || el.id });
+          else send('item_impression', { item_id: (el.dataset && (el.dataset.open || el.dataset.id)) || clean(el.getAttribute('href'), 120), item_label: labelOf(el), section: sectionOf(el) });
+          io.unobserve(el);
+        }, 800));
+      } else { clearTimeout(timers.get(el)); }
+    });
+  }, { threshold: .5 }) : null;
+  var watch = function(root){
+    if (!io || !sio) return;
+    (root.matches && root.matches(ITEMS + ', section[id], [data-sec]') ? [root] : []).concat([].slice.call(root.querySelectorAll ? root.querySelectorAll(ITEMS + ', section[id], [data-sec]') : []))
+      .forEach(function(el){ if (!el.__pgw){ el.__pgw = 1; (el.matches('section[id],[data-sec]') ? sio : io).observe(el); } });
+  };
+  var start = function(){
+    watch(document.body);
+    new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(n){ if (n.nodeType === 1) watch(n); }); }); }).observe(document.body, { childList: true, subtree: true });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+
+  /* scroll depth (skipped where the page already sends it) */
+  if (!window.__pgScrollDepth){
+    var marks = {};
+    addEventListener('scroll', function(){
+      var h = document.documentElement, pct = (h.scrollTop + innerHeight) / h.scrollHeight * 100;
+      [25, 50, 75, 100].forEach(function(m){ var k = m + '|' + (location.hash || '/'); if (pct >= m - 1 && !marks[k]){ marks[k] = 1; send('scroll_depth', { percent: m }); } });
+    }, { passive: true });
+  }
+
+  /* in-page routes count as page views */
+  var lastRoute = location.hash;
+  addEventListener('hashchange', function(){
+    if (location.hash === lastRoute) return; lastRoute = location.hash;
+    if (!/^#\//.test(location.hash)) return;
+    if (typeof gtag !== 'undefined') gtag('event', 'page_view', { page_location: location.href, page_title: document.title, page_variant: VARIANT, page_route: location.hash });
+  });
+  send('variant_view', {});
+})();
+</script>
 </body>
 </html>
