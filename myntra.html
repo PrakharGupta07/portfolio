@@ -201,6 +201,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .spec div{padding:10px 0;border-bottom:1px solid var(--line)}
 .spec span{display:block;font-size:12px;color:var(--light)}
 .spec b{display:block;font-size:15px;font-weight:600;margin-top:2px}
+.spec b b{display:inline;font-size:inherit;margin:0}
 .offers{display:grid;gap:10px}
 .offers div{display:flex;gap:12px;align-items:baseline}
 .offers b{flex:none;min-width:86px;font-weight:800;color:var(--ink)}
@@ -407,6 +408,86 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 @media (max-width:820px){ .grid{margin:0;gap:10px} }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (prefers-reduced-motion:reduce){.rvs,.grid .pc,.sim .pc{opacity:1;transform:none}}
+
+/* charts */
+/* ══════════ CHARTS ══════════ */
+.ch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0 8px}
+.ch{margin:0;padding:16px 18px 14px;border-radius:18px;background:var(--ch-bg);border:1px solid var(--ch-line);min-width:0}
+.ch.wide{grid-column:1/-1}
+.ch-h{display:flex;flex-direction:column;gap:3px;margin-bottom:10px}
+.ch-h b{font-size:14px;font-weight:700;color:var(--ch-ink);line-height:1.3}
+.ch-h span{font-size:12px;color:var(--ch-mut);line-height:1.4}
+.ch-n{font-size:11.5px;color:var(--ch-mut);margin-top:10px;line-height:1.5}
+.ch svg{display:block;width:100%;height:auto;overflow:visible}
+.ch .gl{stroke:var(--ch-line);stroke-width:1;stroke-dasharray:3 4}
+.ch .ax{stroke:var(--ch-line);stroke-width:1.2}
+.ch .zr{stroke:var(--ch-mut);stroke-width:1;opacity:.6}
+.ch .xl,.ch .yl{font-size:11px;fill:var(--ch-mut);font-family:inherit}
+.ch .vl{font-size:11.5px;font-weight:700;fill:var(--ch-ink);font-family:inherit;opacity:0;transition:opacity .5s .5s}
+.ch.ch-on .vl{opacity:1}
+.ch .b{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .9s cubic-bezier(.22,1,.36,1) var(--d,0ms)}
+.ch.ch-on .b{transform:none}
+.ch .k0,.ch-lg .k0{fill:var(--ch-a);background:var(--ch-a);stroke:var(--ch-a)}
+.ch .k1,.ch-lg .k1{fill:var(--ch-b);background:var(--ch-b);stroke:var(--ch-b)}
+.ch .k2{fill:var(--ch-c);background:var(--ch-c)}
+.ch .b.hi{filter:brightness(1.08)}
+.ch-lg{display:flex;gap:14px;flex-wrap:wrap;margin:-2px 0 8px;font-size:11.5px;color:var(--ch-mut)}
+.ch-lg span{display:inline-flex;align-items:center;gap:6px}
+.ch-lg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.ch .ln{fill:none;stroke:var(--ch-a);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.22,1,.36,1)}
+.ch.ch-on .ln{stroke-dashoffset:0}
+.ch .ar{fill:var(--ch-a);opacity:0;transition:opacity 1s .6s}
+.ch.ch-on .ar{opacity:.1}
+.ch .dt{fill:var(--ch-bg);stroke:var(--ch-a);stroke-width:2;opacity:0;transition:opacity .4s calc(var(--d,0ms) + 400ms)}
+.ch .dt.neg{stroke:var(--ch-neg)}
+.ch.ch-on .dt{opacity:1}
+.ch-pairs{display:grid;gap:12px}
+.ch-pairs .ch-pr{display:grid;gap:4px}
+.ch-pairs .ch-pl{font-size:12.5px;font-weight:600;color:var(--ch-ink);display:flex;justify-content:space-between;gap:8px}
+.ch-pairs .ch-pl em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--ch-pos)}
+.ch-pairs .ch-pl em.dn{color:var(--ch-neg)}
+.ch-pairs .ch-pb{display:flex;align-items:center;gap:8px;height:16px}
+.ch-pairs .ch-pb span{height:100%;border-radius:4px;transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.22,1,.36,1) var(--d,0ms);min-width:3px}
+.ch.ch-on .ch-pairs .ch-pb span{transform:none}
+.ch-pairs .ch-pb small{font-size:11.5px;font-weight:700;color:var(--ch-ink);white-space:nowrap}
+.ch-hb{display:grid;gap:9px}
+.ch-hb .hr{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr) auto;gap:10px;align-items:center}
+.ch-hb .hl{font-size:12.5px;color:var(--ch-ink);line-height:1.3}
+.ch-hb .ht{height:14px;border-radius:4px;background:var(--ch-track);overflow:hidden}
+.ch-hb .ht i{display:block;height:100%;border-radius:4px;background:var(--ch-a);transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.22,1,.36,1) var(--d,0ms)}
+.ch.ch-on .ch-hb .ht i{transform:none}
+.ch-hb .hr.hi .ht i{background:var(--ch-a)}
+.ch-hb .hr:not(.hi) .ht i{opacity:.78}
+.ch-hb b{font-size:12.5px;font-weight:700;color:var(--ch-ink);white-space:nowrap;min-width:46px;text-align:right}
+.ch-im .hr.good .ht i{background:var(--ch-pos);opacity:1}
+.ch-im .hr.bad .ht i{background:var(--ch-neg);opacity:1}
+.ch-dn{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-around}
+.ch-dn .dn{display:flex;flex-direction:column;align-items:center;gap:6px;width:120px;text-align:center}
+.ch-dn svg{width:96px;height:96px}
+.ch-dn .tr{fill:none;stroke:var(--ch-track);stroke-width:9}
+.ch-dn .fl{fill:none;stroke-width:9;stroke-linecap:round;stroke-dashoffset:var(--c);transition:stroke-dashoffset 1.2s cubic-bezier(.22,1,.36,1) var(--d,0ms)}
+.ch.ch-on .ch-dn .fl{stroke-dashoffset:0}
+.ch-dn .fl.k0{stroke:var(--ch-a)}.ch-dn .fl.k1{stroke:var(--ch-b)}
+.ch-dn text{font-size:16px;font-weight:800;fill:var(--ch-ink);font-family:inherit}
+.ch-dn span{font-size:12px;color:var(--ch-mut);line-height:1.35}
+.ch-fl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;counter-reset:s}
+.ch-fl li{position:relative;padding:12px 12px 12px;border-radius:14px;background:var(--ch-track);display:flex;flex-direction:column;gap:4px;opacity:0;transform:translateY(10px);transition:opacity .6s var(--d,0ms),transform .7s cubic-bezier(.22,1,.36,1) var(--d,0ms)}
+.ch.ch-on .ch-fl li{opacity:1;transform:none}
+.ch-fl li i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--ch-a);color:#fff;font-size:11px;font-weight:800}
+.ch-fl li b{font-size:13px;color:var(--ch-ink);line-height:1.25}
+.ch-fl li span{font-size:11.5px;color:var(--ch-mut);line-height:1.4}
+.ch-fl li:not(:last-child)::after{content:"";position:absolute;right:-8px;top:22px;width:6px;height:6px;border-top:2px solid var(--ch-mut);border-right:2px solid var(--ch-mut);transform:rotate(45deg);opacity:.5}
+@media (max-width:700px){
+  .ch-grid{grid-template-columns:1fr;gap:12px}
+  .ch{padding:14px}
+  .ch-hb .hr{grid-template-columns:minmax(0,42%) minmax(0,1fr) auto}
+  .ch-fl{grid-template-columns:1fr 1fr}
+  .ch-fl li:not(:last-child)::after{display:none}
+}
+@media (prefers-reduced-motion:reduce){.ch .b,.ch .ln,.ch-pairs .ch-pb span,.ch-hb .ht i,.ch-dn .fl,.ch-fl li{transition:none!important;transform:none!important;stroke-dashoffset:0!important;opacity:1!important}}
+:root{--ch-bg:#fff;--ch-line:var(--line);--ch-ink:var(--ink);--ch-mut:var(--grey);--ch-a:var(--pink);--ch-b:#D4D5D9;--ch-c:var(--orange);--ch-track:var(--soft);--ch-pos:var(--green);--ch-neg:#D14343}
+.det .ch-grid{grid-template-columns:minmax(0,1fr);margin:12px 0 22px}
+.det .ch{border-radius:4px}
 </style>
 </head>
 <body>
@@ -446,62 +527,71 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 
 <script>
 const WORK = [
-  { id:'livetable', featured:true, badge:'LIVE', cat:'EazyDiner · Product Manager', title:'LiveTable Events — Festive Events, From a Google Form to a Product',
-    sub:'Restaurants list an event through one guided five-step form, and the same details become the tags, filters and passes that help diners find, compare and book it. Idea to live in two months.',
-    scope:'Led it end to end — data diagnosis, structure, form, in-app discovery, quality review, scoring and launch',
-    outcome:'Festive event sales **₹21.3 lakh** by 25 Dec, **77%** ahead of last year; LiveTable drove **61%** of event sales', visual:'livetable',
+  { id:'livetable', featured:true, badge:'LIVE', cat:'EazyDiner · Product Manager', title:'LiveTable Events — Helping Diners Decide, Not Just Browse',
+    sub:'Restaurants list a festive event through one guided form, and every detail they pick becomes a tag, a filter or a clear promise that helps a diner choose and pay. Idea to live in two months.',
+    scope:'Led it end to end — data diagnosis, structure, form, the decision journey in the app, quality review, two daily scores and launch',
+    outcome:'Festive event sales **₹21.3 lakh** by 25 December, **77%** ahead of last year; LiveTable drove **61%** of event sales', visual:'livetable',
     link:{ url:'livetable.html', label:'Try the LiveTable prototype' },
     gallery:[
       { shot:'pCreate', caption:'The live LiveTable portal: step 1 of the five-step event form, with a preview that fills in as you type. Sample data.' },
       { shot:'pComm', caption:'Live: ticket pricing for each package, with commission and the Prime price set once for all tickets or per ticket. Sample data.' },
       { shot:'pToday', caption:'The restaurant growth dashboard: bookings, payments and ads, each with an insight and a next action. Sample data.' },
       { shot:'discover', caption:'Finding an event: festive passes on the home page, the list for 31 December, and the pass details. Prototype with sample data.' },
-      { shot:'form', caption:'Step 1 of the five-step form, with a preview that fills in as details are added. Sample data.' },
       { shot:'include', caption:'What the restaurant picks becomes the pass summary and the details page. Sample data.' },
       { shot:'buy', caption:'Buying: a clear bill, one QR code for every guest, and the booking kept on the home page. Prototype with sample data.' },
       { shot:'scores', caption:'The daily view of which events to promote, review and fix, from the content score and the selling chance.' }
     ],
     narrative:[
-      { label:'The situation', text:'Christmas and New Year are the biggest weeks of the year for restaurant events — **₹68.6 lakh** in the 2025 season, **78%** of it on 31 December alone. But restaurants could only view events on LiveTable. Details came in through a **Google Form** and were typed in by hand, then typed again for every ticket type: **9,331 rows for 4,945 packages**. And the form didn’t collect what customers needed to choose.' },
-      { label:'What last year’s data told me', text:'**1.9 rows** were typed per package, so the structure caused the repeated work. **93%** of rows came in on or after 15 December, so the product had to survive a late rush. Restaurants that listed before 22 December sold **1.08 purchases each**, against **0.47** for those listing from 26 December — faster listing was worth money.' },
-      { label:'Structure before screens', text:'One event holds many packages, and each package holds many ticket types, so every detail is entered **once**. By 24 December, 1,412 submitted events held 2,563 packages and 3,164 ticket prices: **44%** had more than one package and **57%** more than one price.' },
-      { label:'A form that guides', text:'We compared five designs and prototyped the flow first. The live form has **five short steps**, a live preview, saved drafts and ready-made choices instead of typing. A typical event now takes **5 minutes**, **77%** are done in 10 minutes or less, and **95%** of created events are submitted.' },
-      { label:'Inclusions that customers can see', text:'Restaurants pick what each package includes — veg or non-veg, starters and mains, mocktails, Indian-made or imported liquor, unlimited or limited — instead of writing free text. The **same picks** become the pass summary (“3 starters · 4 mains”), the filters and the details page.' },
-      { label:'Easy to find, easy to choose', text:'I designed the whole path in the app: a festive section on the home page, one tab per night, filters for couple, stag, single lady and family, price sorting and member prices, last year’s highlights video, and **one QR code for every guest** after payment. About **10,000 people** tapped the festive section in the week to 26 December.' },
-      { label:'Quality over speed', text:'Bulk approval would have been faster, but customers were now choosing by these details. Events were reviewed before going live, and I helped turn that into about **40 rules** and a **content score out of 100**. On 21 December, **73 of 123** waiting events could be improved before launch, and review time fell from about 17 hours to about 3.' },
-      { label:'Two daily scores', text:'A **content score** checks each page the way a customer would and lists the fixes. A **selling chance** — learned from 2,101 events of last season — estimates the odds an event sells at least one ticket, without ever blocking a listing. Events marked high sold **more than four times** as often as those marked low. Together they gave the team a daily list: promote, improve then promote, or keep selling — plus a ranked call list of 235 restaurants.' },
-            { label:'Results', text:'Festive event sales reached **₹21.3 lakh** by 25 December against ₹12.0 lakh last year (**+77%**), with sales on 24–25 December up **112%**. Since launch, LiveTable events made up **74%** of event orders and **61%** of event sales. **1,484** events from **893** restaurants went live in 16 days across 42 cities, and **55%** of restaurants were new to the festive list. The growth also had help from marketing and wider restaurant outreach.' },
-      { label:'What I learned', text:'Fix the structure before the screen. Ask for details with the customer in mind — one pick can be a filter, a tag and a promise. Quality is a product decision. And two scores beat one: an event can be likely to sell and still have a weak page.' }
+      { label:'The problem', text:'Christmas and New Year are the biggest weeks for restaurant events — **₹68.6 lakh** in 2025, **78%** of it on 31 December alone. But restaurants could only *view* events on LiveTable. Details came in through a **Google Form** and were typed in by hand, once per ticket type: **9,331 rows for 4,945 packages**. Worse, the form didn’t ask for what a diner needs to choose, so the app had little to show — and **1,701 of 2,718** people who tried to buy in 2025 never paid.' },
+      { label:'Start from the decision', text:'I wrote down the seven questions a diner asks before paying, and made each one a requirement: **What’s on near me?** (a festive home section with rating, distance and starting price) · **What’s on that night?** (one tab per date) · **Does it suit my group?** (couple, stag, single lady, family and kids filters) · **Can I afford it?** (price filters, sorting, member prices, bank offers) · **What will it be like?** (last year’s highlights video, artist) · **What exactly do I get?** (food, drinks, menu, entry rules on one page) · **How do I get in?** (one QR for all guests).' },
+      { label:'Structure before screens', text:'One event holds many packages, and each package holds many ticket types, so each detail is entered **once**. By 24 December, 1,412 submitted events held **2,563 packages and 3,164 ticket prices**: 44% had more than one package and 57% more than one price. Per person (1,387), couple (511), stag (318), kids (312) and single lady (273) were the most used tickets — the same groups the filters use.' },
+      { label:'A form that collects decision data', text:'Five short steps — details, photos and menu, tickets and packages, policies, review — with a live preview, saved drafts and **picks from a list instead of typing**. A typical event takes **5 minutes**, **77%** are done in 10 minutes or less, and practice helps: **13.5 minutes** for a first event, **4.7** for a third. **95%** of created events were submitted, and the form handled **308 events in one day**.' },
+      { label:'Every pick becomes a promise', text:'In step 3 the restaurant picks what each package includes and marks it unlimited or limited. The same picks become the **veg/non-veg marks and the “3 starters · 4 mains” line** on the pass, the **non-alcoholic and imported-liquor filters**, the guest count, and the details page. The honest gap: picks are optional, and only **28%** of packages have them — **1,054** of the 1,835 without picks wrote “unlimited” in the name, which a filter can’t read. Making them required is the next fix.' },
+      { label:'Quality is part of the decision', text:'Diners now choose by these details, so they have to be right. Every event passes one check against about **40 rules**, then gets approved in bulk. The wait fell from **160 hours** on 11 December to **2.5 hours** on 24 December. On 21 December, 123 events were waiting: **50** ready, **40** needing a small fix, **33** sent back with a reason. The biggest gaps: no menu on **88%** of food events, no artist on **52%** of music events, no full description on **51%**.' },
+      { label:'Two daily scores', text:'A **content score** out of 100 checks each page the way a diner would — banner, offer clarity, inclusions, poster vs listing, text, details — and lists the fixes (average **71** across 1,256 events). A **selling chance**, learned from **2,101 events** of last season, estimates the odds an event sells at least one ticket. It guides promotion only, never rejection. In the first check, events marked high sold **14%** of the time, against **3%** for low. Together they gave the team a daily list — promote 89, improve then promote 10 — and a ranked call list of **235 restaurants**.' },
+      { label:'Results', text:'Festive event sales reached **₹21.3 lakh** by 25 December against **₹12.0 lakh** (+77%). Christmas sales rose **52%**, orders **73%**, tickets **65%**, and 24–25 December together went from ₹7.7 lakh to **₹16.2 lakh** (+112%). Since launch, LiveTable made up **74%** of event orders and **61%** of event sales. **1,484** events from **893** restaurants went live in 16 days across 42 cities, and **461 of 831** restaurants were new to the festive list. The growth also had help from marketing and wider outreach, so it isn’t LiveTable’s alone.' },
+      { label:'What still needs work', text:'**Payment is now the biggest loss**: only **32%** of customers who start paying finish (37% last season; plan 50%). **Self-serve isn’t there yet**: the EazyDiner team entered **86%** of events — though restaurants’ own pages scored higher (**75 vs 70**) and had a full description **91%** of the time vs 56%. And **98%** of events were created on or after 15 December, because the form opened on the 10th. Next quarter: fix the payment step, move creation to restaurants, show errors at each step (15% of submits were refused), and open early for the next festival.' },
+      { label:'What I learned', text:'Start from the decision the customer makes, and work back to what you ask the seller. Fix the structure before the screen. Quality is a product decision. And two scores beat one: an event can be likely to sell and still have a weak page.' }
     ],
-    metrics:[{num:'₹21.3L',label:'Festive event sales by 25 Dec (vs ₹12.0L)'},{num:'+77%',label:'Ahead of the same point last year'},{num:'1,484',label:'Live events from 893 restaurants in 16 days'},{num:'61%',label:'Of event sales came through LiveTable'},{num:'5 min',label:'Typical time to create an event'},{num:'4×',label:'High vs low selling chance, sell-through'}] },
-  { id:'staycation', cat:'EazyDiner · New category', title:'Staycations — A New Category, Built From Scratch',
-    sub:'One pass for the party, dinner and a hotel room for the night. EazyDiner had never sold this before; we built it for New Year 2026.',
-    scope:'Category idea, demand check, pass design and launch in the live app',
-    outcome:'**68** listings and **₹75,008** from the first **4** sales — each worth **3.7×** a typical event order', visual:'stay',
+    metrics:[{num:'₹21.3L',label:'Festive event sales by 25 Dec (vs ₹12.0L)'},{num:'+77%',label:'Ahead of the same point last year'},{num:'1,484',label:'Live events from 893 restaurants in 16 days'},{num:'61%',label:'Of event sales came through LiveTable'},{num:'5 min',label:'Typical time to create an event'},{num:'160h → 2.5h',label:'Wait from submit to approval'}] },
+  { id:'staycation', cat:'EazyDiner · New category', title:'Staycations — A New Product, and How We Took It to Market',
+    sub:'One pass for the New Year party, dinner and a hotel room for the night. EazyDiner had never sold this. We validated demand, built it on the event-pass design, sourced hotels and launched it for New Year 2026.',
+    scope:'Category idea, demand check, product, pricing story and go-to-market in the live app',
+    outcome:'**68** listings in 6 cities and **₹75,008** from the first **4** sales — each worth **3.7×** a typical event order', visual:'stay',
     gallery:[
       { shot:'stay1', caption:'The Curated Staycations section on the home page, and the list with the Staycation filter already on. Live Android app, 26 Dec 2026.' },
-      { shot:'stay2', caption:'One pass for food, drinks, music and the room, with check-in and check-out times and extras. Live app.' },
-      { shot:'stay3', caption:'Adding the pass and the cart, with the room and its dates kept visible. Live app.' }
+      { shot:'stay2', caption:'One pass at The Park, New Delhi, with food, drinks, music and the room; and its room details. Live app.' },
+      { shot:'stay3', caption:'Adding the pass, and the cart with the room and its dates kept in view. Live app.' }
     ],
     narrative:[
-      { label:'Why', text:'A New Year’s Eve party ends late, and guests still have to get home. A room at the same hotel solves that, and **one pass** saves them booking the party and the room separately.' },
-      { label:'Check demand first', text:'Before building, a short interest form opened from a QR code asked for a name and number. Then we **reused the event-pass design** and added what a hotel guest needs: room type and photos, breakfast, check-in and check-out times, and ID rules.' },
-      { label:'How it works', text:'Its own **home-page section** opens a list with the **Staycation filter already on**. The pass shows food, drinks, music and the room together; the cart keeps the room and its dates in view, so guests see exactly what they pay for.' },
-      { label:'Pricing that makes sense', text:'A room can be a small step up: at The Park, New Delhi, a couple pays ₹13,999 for the party alone, and the staycation costs **₹2,001 more** with the room and breakfast.' },
-      { label:'Early results', text:'**4 sales worth ₹75,008** by 26 December — about **₹18,750 each**, against about ₹5,100 for a LiveTable event order. **68 listings** by 24 December, 55 of them for 31 December; Delhi NCR led with 23, then Goa and Pune with 7 each. All of it is new business.' },
-      { label:'Next', text:'Let hotels list staycations themselves from the event form, show real dishes and drinks instead of general labels, track staycation page views, and test long weekends and Valentine’s Day.' }
+      { label:'The opportunity', text:'New Year’s Eve decides the festive season — in 2025, 31 December events earned **₹53.8 lakh**, **78%** of the season. A party ends late and guests still have to get home. A room at the same hotel solves that, and **one pass** saves booking the party and the room separately. It also raises order value, since the room is a small step up from a premium party.' },
+      { label:'Validate before building', text:'Before any build, a short **interest form opened from a QR code** asked for a name and mobile number. Once interest was clear, we built the smallest version that could sell: no new booking engine, just the **event pass with a room added**.' },
+      { label:'The product', text:'Staycations reuse the pass design and add what a hotel guest needs: **room type and photos, breakfast, check-in and check-out times, and ID rules**. The pass shows food, drinks, music and the room together; the cart keeps **one total with the room and its dates in view**; and guests get **WhatsApp messages** for the booking and on check-in day.' },
+      { label:'Go-to-market: supply', text:'We sourced premium hotels that already ran New Year parties, so the party was the hook and the room the upgrade. Listings were set up directly on EazyDiner, because the LiveTable form has no stay option yet. By 24 December there were **68 listings** — **55 for 31 December** — led by **Delhi NCR (23)**, then **Goa and Pune (7 each)**, and Udaipur, Chandigarh and Chennai (4 each).' },
+      { label:'Go-to-market: pricing', text:'Every pass shows its saving against the usual price for two: **The Park, New Delhi ₹16,000** (usual ₹20,000, 20% off), **Le Meridien, Gurgaon ₹28,084** (15% off) and **Shangri-La Eros ₹42,500** (13% off). The pitch is the step-up: at The Park, a couple pays **₹13,999** for the party with unlimited food and imported liquor — the staycation is just **₹2,001 more** with the room and breakfast.' },
+      { label:'Go-to-market: demand', text:'Staycations got their own **Curated Staycations** section on the home page that opens a list with the **Staycation filter already on**, a **“Party + Stay”** tag on the pass, and sat inside the festive passes section that about **10,000 people** tapped in the week to 26 December.' },
+      { label:'Early results', text:'**4 sales worth ₹75,008** by 26 December — The Orchid, Mumbai (₹26,054), SAYA Grand by Treat, Mumbai (₹17,260), Crowne Plaza Mayur Vihar (₹16,134) and Tyde at The Park (₹15,560). That is about **₹18,750 a sale**, against about ₹5,100 for a LiveTable event order — **3.7×** — and all of it new business. Most listings are for 31 December, so the main selling days were still ahead.' },
+      { label:'What’s next', text:'Let hotels **list staycations themselves** from the event form; show **real dishes and drinks** instead of general labels; **track staycation page views** to see where guests stop before buying; and test it beyond New Year — **long weekends and Valentine’s Day**.' }
     ],
-    metrics:[{num:'₹75,008',label:'From the first 4 sales'},{num:'3.7×',label:'Value of a typical event order'},{num:'68',label:'Listings by 24 Dec'},{num:'₹2,001',label:'Step-up from party to party + room, The Park'}] },
-  { id:'livenotif', cat:'EazyDiner · Booking experience', title:'Live Booking Notification — From Booking to Bill',
-    sub:'A notification that stays on the lock screen around the booking time, with directions, help and booking changes one tap away.',
-    scope:'Worked on the flow, states and launch; extended the design to events',
-    outcome:'**99.8%** shown on time; **83%** of diners who tapped Directions then visited', visual:'notif',
-    gallery:[ { shot:'notif', caption:'The states of the live notification: upcoming, happening now, pay the bill, and paid.' } ],
+    metrics:[{num:'₹75,008',label:'From the first 4 sales'},{num:'3.7×',label:'Order value vs a typical event order'},{num:'68',label:'Listings by 24 Dec, 55 for New Year'},{num:'6',label:'Cities, led by Delhi NCR (23)'},{num:'₹2,001',label:'Step-up from party to party + room'},{num:'20%',label:'Saving shown at The Park vs usual price'}] },
+  { id:'livenotif', cat:'EazyDiner · Book-to-pay funnel', title:'Live Notification — Turning Table Bookings Into Visits and App Payments',
+    sub:'Many diners book a table, then don’t show up, or pay at the counter and miss their discount. One live notification follows the booking from 25 minutes before to the bill, with directions, the offer and two-tap checkout.',
+    scope:'Problem diagnosis, product requirements for Android and iPhone, targeting, and the measurement of each booking from notification to payment',
+    outcome:'Diners it reached visited **69.5%** of the time (vs **48.7%**) and paid in the app **36.3%** (vs **10.0%**); a fair test comes next', visual:'notif',
+    gallery:[ { shot:'notif', caption:'The four stages of the live notification on Android, for a booking with 25% off: upcoming, during the meal, check out, and paid.' } ],
     narrative:[
-      { label:'What we did', text:'A booking only matters if the guest arrives and has a smooth visit. The live notification appears **20 to 25 minutes before** the booking, gives directions, help and booking changes in one tap, and ends soon after the bill is paid. It launched for table bookings on **4 December**, and the design brings the same card to events: show the QR code, get directions, then pay.' },
-      { label:'Early signs', text:'**99.8%** of notifications were shown on time, and **83%** of diners who tapped Directions then visited. Among diners who rarely pay through the app, **40.6%** paid in the app with the notification against **38.3%** without it — encouraging but small, so the next step is a **controlled test**. There was no sign it made people leave the app or turn notifications off.' }
+      { label:'The problem', text:'A booking only pays off if the diner turns up **and** pays through EazyDiner. Many pay at the counter out of habit: they miss their discount, EazyDiner loses the payment, and nobody can tell whether the booking led to a meal. Only **11.0%** of Google bookings were paid in the app (13 Nov–3 Dec), **20.6%** were no-shows, and about **84,000** app users had dined through a booking but paid for fewer than half of their meals in the app.' },
+      { label:'The insight', text:'Past behaviour predicts payment. I grouped diners by how they paid between April and October, then checked their next two months: those who had **never paid in 3+ meals** paid **27%** of the time, those who paid for **some** paid **57%**, and those who paid for **half or more** paid **71–88%**. So the reminder should go to the people whose habit we need to change — not just to everyone.' },
+      { label:'The goal', text:'Raise the share of bookings that end in a **visit and an app payment**, without sending diners more messages. The reminder had to get people to the table on time, keep the discount in view until the bill, and stay **one notification that updates itself, with only two sounds**.' },
+      { label:'What we built', text:'One live notification on the lock screen (and the **Dynamic Island** on iPhone) that changes as the meal goes on: **25 minutes before** — table time and “25% off waiting for you”, with **Directions** and **Running late**; **during the meal**, silently — the offer applies at checkout; **75 minutes after** — “Check out in 2 taps to lock in 25% off”, with the booking and offer filled in; **after payment** — “You saved ₹612”. Bookings without a discount show EazyPoints and bank offers instead.' },
+      { label:'Targeting, learned from data', text:'It launched on **4 December** for Google bookings. The first week showed most of those diners didn’t have the app, so from **10 December** it went to diners with **3+ completed bookings in 180 days who paid for fewer than half**. Google bookings were added back on 16 December, including new users. (Google bookers rarely have the app: from 16 to 23 December, **4,949** were sent and only **200** reached a phone.) A dashboard follows each booking to the restaurant and the bill, using the payment, the restaurant’s update and the phone’s location.' },
+      { label:'Result: visits', text:'For Google bookings from 4 to 8 December, diners it reached **visited 69.5%** of the time vs **48.7%**, **no-shows halved** (10.0% vs 20.6%), and **36.3% paid in the app** vs 10.0%. Cancellations rose (10.0% vs 0.9%) — likely a good sign, since diners told us instead of not turning up. What they tapped mattered: **85%** of those who tapped Directions visited and **47%** paid in the app; those who tapped Running late still visited (71%) but only **16%** paid — so a payment reminder after a change is the next fix.' },
+      { label:'Result: payments, honestly', text:'Payment was higher in every group: **+15.9 points** for Google bookings and **+17.8** for new users via Google. But those groups are partly *who* gets it — the Google payment rate overall didn’t rise (10.7% vs 11.0%). The fairest comparison, diners who rarely pay, shows **+2.3 points** (40.6% vs 38.3%) with a margin of error of **4.2** — not proven yet, and most of it came from the first weekend.' },
+      { label:'Delivery and experience', text:'**99.8%** of notifications started on time, 20–25 minutes before the booking, and closed about **30 seconds after payment**. No clear harm: 0.8% of notified rare payers removed the app vs 0.5% (6 vs 14 people), and 0.4% turned notifications off vs 0.6%. **Reach is the real limit**: only **20%** of eligible bookings by rare payers got it.' },
+      { label:'What’s next', text:'Send it to all eligible app bookings but **hold back a random 10%** to measure the true gain; include new users who book in the app (**17,575** such bookings in a week got none); send only when the diner has a registered phone; and stop the older WhatsApp payment reminder for people who get it — **35%** got both in the first four days.' },
+      { label:'What I learned', text:'Reach comes first. Choose people by what they do, not where they booked. And prove it with a fair test before you claim it.' }
     ],
-    metrics:[{num:'99.8%',label:'Shown on time'},{num:'83%',label:'Of Directions tappers visited'},{num:'+2.3 pts',label:'App payment, early and not yet significant'}] },
+    metrics:[{num:'69.5%',label:'Visited when it reached the phone (vs 48.7%)'},{num:'36.3%',label:'Paid in the app (vs 10.0%)'},{num:'½',label:'No-shows: 10.0% vs 20.6%'},{num:'99.8%',label:'Notifications on time'},{num:'+2.3 pts',label:'Fairest comparison, ±4.2 — not proven yet'},{num:'84,000',label:'Diners in the target habit group'}] },
   { id:'blinkit', cat:'Blinkit · Zomato', title:'Dark Store Digitization & Unit Economics Redesign',
     sub:'Field discovery, PRD, location intelligence, FEFO inventory logic & chain-wide rollout.',
     scope:'Strategy and rollout for digitization across 2,000+ dark stores',
@@ -728,6 +818,210 @@ const XP = [
     'Cut RTO and product damage by 14% with supply chain timeline controls' ] }
 ];
 
+/* ══════════ CHARTS — small SVG charts for case studies (real numbers only) ══════════
+   Types: bars (one or more series), pairs (before/after per row, own scale), hbar, impact (signed % change),
+          line (with optional zero line and marked point), donut (share rings), flow (process steps). */
+const CH = (() => {
+  const e = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+  const fmt = (v, f) => {
+    if (v == null) return '';
+    if (typeof f === 'function') return f(v);
+    const n = Number(v), loc = Math.abs(n) >= 1000 ? n.toLocaleString('en-IN') : String(+n.toFixed(2));
+    if (f === '%') return loc + '%';
+    if (f === 'pts') return (n > 0 ? '+' : '') + loc + ' pts';
+    if (f === 'L') return '₹' + loc + 'L';
+    if (f === '₹') return '₹' + loc;
+    if (f === 'h') return loc + ' h';
+    if (f === 'min') return loc + ' min';
+    if (f === 'x') return loc + '×';
+    return loc;
+  };
+  const nice = m => { if (m <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(m))); const n = m / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p; };
+  const head = c => `<div class="ch-h"><b>${e(c.title)}</b>${c.sub ? `<span>${e(c.sub)}</span>` : ''}</div>`;
+  const foot = c => c.note ? `<p class="ch-n">${e(c.note)}</p>` : '';
+  const legend = s => s.length > 1 ? `<div class="ch-lg">${s.map((x, i) => `<span><i class="k${x.k ?? i}"></i>${e(x.name)}</span>`).join('')}</div>` : '';
+
+  function bars(c){
+    const S = c.series, L = c.labels, W = c._w || 560, H = 210, P = { l:8, r:8, t:22, b:38 };
+    const max = nice(Math.max(...S.flatMap(s => s.values)) * 1.08), gw = (W - P.l - P.r) / L.length;
+    const bw = Math.min(46, (gw * .72) / S.length), ih = H - P.t - P.b;
+    /* two series whose value labels would collide: show them as before/after rows instead */
+    if (S.length === 2){
+      const lab = (s, i) => s.labels ? s.labels[i] : fmt(s.values[i], c.fmt);
+      const widest = Math.max(...S.flatMap(s => s.values.map((_, i) => String(lab(s, i)).length))) * 6.9 + 6;
+      if (widest > bw) return pairs({ ...c, noDelta: c.noDelta, names: [S[0].name, S[1].name], rows: L.map((l, i) => ({ label: String(l).replace('\n', ' '), a: S[0].values[i], b: S[1].values[i], ta: lab(S[0], i), tb: lab(S[1], i) })) });
+    }
+    let g = '';
+    for (let k = 1; k <= 3; k++){ const y = P.t + ih - ih * k / 3; g += `<line class="gl" x1="${P.l}" x2="${W - P.r}" y1="${y}" y2="${y}"/>`; }
+    L.forEach((lab, i) => {
+      const cx = P.l + gw * i + gw / 2, x0 = cx - bw * S.length / 2;
+      S.forEach((s, j) => {
+        const v = s.values[i], h = Math.max(1.5, ih * v / max), x = x0 + j * bw + 1.5, y = P.t + ih - h;
+        g += `<rect class="b k${s.k ?? j}${c.hi === i ? ' hi' : ''}" x="${x}" y="${y}" width="${bw - 3}" height="${h}" rx="3" style="--d:${(i * S.length + j) * 45}ms"/>`;
+        g += `<text class="vl" x="${x + (bw - 3) / 2}" y="${y - 6}" text-anchor="middle">${e(s.labels ? s.labels[i] : fmt(v, c.fmt))}</text>`;
+      });
+      const parts = String(lab).split('\n');
+      g += parts.map((p, k) => `<text class="xl" x="${cx}" y="${H - P.b + 16 + k * 12}" text-anchor="middle">${e(p)}</text>`).join('');
+    });
+    g += `<line class="ax" x1="${P.l}" x2="${W - P.r}" y1="${P.t + ih}" y2="${P.t + ih}"/>`;
+    return `${head(c)}${legend(S)}<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${e(c.title)}">${g}</svg>${foot(c)}`;
+  }
+  function pairs(c){
+    const names = c.names || ['Before', 'After'];
+    return `${head(c)}<div class="ch-lg"><span><i class="k1"></i>${e(names[0])}</span><span><i class="k0"></i>${e(names[1])}</span></div>
+      <div class="ch-pairs">${c.rows.map((r, i) => { const m = Math.max(r.a, r.b) || 1; const pts = c.deltaPts || (r.fmt || c.fmt) === '%'; const ch = pts ? +(r.b - r.a).toFixed(1) : r.a ? Math.round((r.b - r.a) / r.a * 100) : null;
+        return `<div class="ch-pr"><div class="ch-pl">${e(r.label)}${ch != null && !c.noDelta ? `<em class="${ch >= 0 ? 'up' : 'dn'}">${ch >= 0 ? '+' : '−'}${Math.abs(ch)}${pts ? ' pts' : '%'}</em>` : ''}</div>
+        <div class="ch-pb"><span class="k1" style="width:${r.a / m * 100}%;--d:${i * 80}ms"></span><small>${e(r.ta ?? fmt(r.a, r.fmt || c.fmt))}</small></div>
+        <div class="ch-pb"><span class="k0" style="width:${r.b / m * 100}%;--d:${i * 80 + 40}ms"></span><small>${e(r.tb ?? fmt(r.b, r.fmt || c.fmt))}</small></div></div>`; }).join('')}</div>${foot(c)}`;
+  }
+  function hbar(c){
+    const max = Math.max(...c.values.map(Math.abs)) || 1;
+    return `${head(c)}<div class="ch-hb">${c.labels.map((l, i) => `<div class="hr${c.hi === i ? ' hi' : ''}"><span class="hl">${e(l)}</span><span class="ht"><i style="width:${Math.abs(c.values[i]) / max * 100}%;--d:${i * 60}ms"></i></span><b>${e(c.vlabels ? c.vlabels[i] : fmt(c.values[i], c.fmt))}</b></div>`).join('')}</div>${foot(c)}`;
+  }
+  function impact(c){
+    const max = Math.max(...c.items.map(x => Math.abs(x.v))) || 1;
+    return `${head(c)}<div class="ch-hb ch-im">${c.items.map((x, i) => `<div class="hr ${x.good === false ? 'bad' : 'good'}"><span class="hl">${e(x.label)}</span><span class="ht"><i style="width:${Math.max(4, Math.abs(x.v) / max * 100)}%;--d:${i * 60}ms"></i></span><b>${e(x.t)}</b></div>`).join('')}</div>${foot(c)}`;
+  }
+  function line(c){
+    const v = c.values, W = c._w || 560, H = 200, P = { l:30, r:14, t:24, b:30 };
+    const lo = Math.min(0, ...v), hi = Math.max(...v), span = (hi - lo) || 1, iw = W - P.l - P.r, ih = H - P.t - P.b;
+    const X = i => P.l + iw * i / (v.length - 1), Y = y => P.t + ih - ih * (y - lo) / span;
+    const pts = v.map((y, i) => `${X(i).toFixed(1)},${Y(y).toFixed(1)}`).join(' ');
+    let g = '';
+    for (let k = 0; k <= 2; k++){ const val = lo + span * k / 2, y = Y(val); g += `<line class="gl" x1="${P.l}" x2="${W - P.r}" y1="${y}" y2="${y}"/><text class="yl" x="${P.l - 6}" y="${y + 3}" text-anchor="end">${e(fmt(+val.toFixed(1), c.yfmt || ''))}</text>`; }
+    if (lo < 0) g += `<line class="zr" x1="${P.l}" x2="${W - P.r}" y1="${Y(0)}" y2="${Y(0)}"/>`;
+    if (!c.noArea && lo >= 0) g += `<polygon class="ar" points="${P.l},${Y(lo)} ${pts} ${W - P.r},${Y(lo)}"/>`;
+    g += `<polyline class="ln" pathLength="1" points="${pts}"/>`;
+    v.forEach((y, i) => { g += `<circle class="dt${y < 0 ? ' neg' : ''}" cx="${X(i)}" cy="${Y(y)}" r="${c.mark === i ? 5 : 3}" style="--d:${i * 40}ms"/>`; });
+    if (c.mark != null){ const i = c.mark; g += `<text class="vl chmk" x="${X(i)}" y="${Y(v[i]) - 10}" text-anchor="middle">${e(c.markLabel || fmt(v[i], c.fmt))}</text>`; }
+    const n = c.labels.length, step = Math.ceil(n / Math.max(2, Math.min(c.maxLabels || 8, Math.floor(iw / 58))));
+    c.labels.forEach((l, i) => { const last = i === n - 1; if ((i % step === 0 && (last || n - 1 - i >= step * .6)) || last) g += `<text class="xl" x="${X(i)}" y="${H - 8}" text-anchor="middle">${e(l)}</text>`; });
+    return `${head(c)}<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${e(c.title)}">${g}</svg>${foot(c)}`;
+  }
+  function donut(c){
+    const R = 34, C = 2 * Math.PI * R;
+    return `${head(c)}<div class="ch-dn">${c.items.map((x, i) => `<div class="dn"><svg viewBox="0 0 90 90" aria-hidden="true"><circle class="tr" cx="45" cy="45" r="${R}"/><circle class="fl k${i % 2}" cx="45" cy="45" r="${R}" stroke-dasharray="${C * x.value / 100} ${C}" transform="rotate(-90 45 45)" style="--c:${C};--d:${i * 120}ms"/><text x="45" y="50" text-anchor="middle">${e(x.t || x.value + '%')}</text></svg><span>${e(x.label)}</span></div>`).join('')}</div>${foot(c)}`;
+  }
+  function flow(c){
+    return `${head(c)}<ol class="ch-fl">${c.steps.map((s, i) => `<li style="--d:${i * 90}ms"><i>${i + 1}</i><b>${e(s.h)}</b><span>${e(s.t || '')}</span></li>`).join('')}</ol>${foot(c)}`;
+  }
+  const T = { bars, pairs, hbar, impact, line, donut, flow };
+  const REG = [];
+  function render(list){
+    if (!list || !list.length) return '';
+    /* a half-width chart left alone on its row takes the full row, so no empty column remains */
+    let col = 0;
+    list.forEach((c, i) => { if (c.wide){ col = 0; return; } const nx = list[i + 1]; if (col === 0 && (!nx || nx.wide)) c.wide = true; else col = (col + 1) % 2; });
+    return `<div class="ch-grid">${list.map(c => { const i = REG.push(c) - 1; return `<figure class="ch${c.wide ? ' wide' : ''}" data-ci="${i}">${(T[c.type] || bars)(c)}</figure>`; }).join('')}</div>`;
+  }
+  /* draw SVG charts at their real pixel width, so text stays the same size in wide and narrow charts */
+  function fit(root){
+    root.querySelectorAll('.ch[data-ci]').forEach(f => {
+      const c = REG[+f.dataset.ci]; if (!c || !f.querySelector(':scope > svg')) return;
+      const cs = getComputedStyle(f), w = Math.round(f.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+      if (w > 120 && w !== c._w){ c._w = w; f.innerHTML = (T[c.type] || bars)(c); }
+    });
+  }
+  let rz;
+  typeof window !== 'undefined' && addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => document.querySelectorAll('.ch-grid').forEach(g => fit(g.parentNode || g)), 150); });
+  function animate(root){
+    if (root) fit(root);
+    if (!root || !('IntersectionObserver' in window)){ root && root.querySelectorAll('.ch').forEach(x => x.classList.add('ch-on')); return; }
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting){ en.target.classList.add('ch-on'); io.unobserve(en.target); } }), { threshold:.25 });
+    root.querySelectorAll('.ch:not(.ch-on)').forEach(x => io.observe(x));
+  }
+  return { render, animate };
+})();
+
+
+/* ══════════ CASE CHARTS — every number below is from the case material ══════════ */
+const CASE_CHARTS = {
+  livetable:[
+    { type:'pairs', wide:true, title:'Festive events on EazyDiner: 2025 vs 2026', sub:'All Christmas and New Year events, paid orders only', names:['2025','2026'],
+      rows:[{ label:'Festive sales by 25 Dec', a:12.0, b:21.3, fmt:'L' },{ label:'Christmas sales', a:10.1, b:15.3, fmt:'L' },{ label:'Christmas paid orders', a:147, b:255 },{ label:'Christmas tickets', a:442, b:728 },{ label:'Sales on 24–25 Dec', a:7.7, b:16.2, fmt:'L' }],
+      note:'2025 leaves out Dubai. Growth also had help from marketing and wider restaurant outreach.' },
+    { type:'bars', title:'Daily festive sales, 21–25 December', sub:'₹ lakh per day', labels:['21 Dec','22 Dec','23 Dec','24 Dec','25 Dec'],
+      series:[{ name:'2025', values:[0.34,0.82,2.35,3.91,3.75], k:1 },{ name:'2026', values:[0.79,0.99,2.74,7.87,8.36], k:0 }], fmt:'L' },
+    { type:'donut', title:'LiveTable’s share since launch', sub:'10 to 26 December, all festive events', items:[{ label:'of event orders (269 of 362)', value:74 },{ label:'of event money (₹13.7L of ₹22.5L)', value:61 }] },
+    { type:'line', wide:true, title:'Events created per day', sub:'11 to 24 December · the form opened on 10 December', labels:['11','12','13','14','15','16','17','18','19','20','21','22','23','24'].map(d => d + ' Dec'),
+      values:[3,9,1,24,15,56,105,155,182,46,202,308,217,167], mark:11, markLabel:'308 on 22 Dec', maxLabels:7 },
+    { type:'line', title:'Minutes of work per event', sub:'Median by day; lower is better', labels:['11','12','14','15','16','17','18','19','20'].map(d => d + ' Dec'),
+      values:[11.9,13.1,10.7,7.8,6.8,6.4,7.8,5.1,3.6], mark:8, markLabel:'3.6 min', fmt:'min', maxLabels:5 },
+    { type:'bars', title:'Wait from submit to approval', sub:'After bulk approval and daily reviews began', labels:['11 Dec','24 Dec'], series:[{ name:'Hours', values:[160,2.5] }], fmt:'h' },
+    { type:'bars', title:'Selling chance vs real sales', sub:'Share of events that sold at least one ticket, scored 21 Dec, read 24 Dec', labels:['High','Medium','Low'], series:[{ name:'Sold', values:[14,7,3] }], fmt:'%', hi:0, note:'507 events; only 27 had sold, so an early sign.' },
+    { type:'hbar', title:'Content quality score, 24 December', sub:'1,256 events · average 71 out of 100', labels:['Great, 80+','Good, 60–79','Needs work, 40–59','Poor, under 40'], values:[234,858,164,0], hi:1 },
+    { type:'hbar', title:'What the review found missing', sub:'Share of 531 events checked on 21 December', labels:['Menu on a food event','Artist on a music event','Full description','Own gallery photo'], values:[88,52,51,44], fmt:'%' },
+    { type:'hbar', title:'LiveTable sales by city', sub:'₹ lakh, 10 to 26 December', labels:['Bengaluru','Chennai','Mumbai','Delhi NCR','Kolkata','Kochi','Pune'], values:[4.51,2.32,1.95,1.64,1.20,0.35,0.24], fmt:'L', hi:0, note:'Mumbai had the most live events, but Bengaluru had more than three times its orders.' },
+    { type:'pairs', title:'Who entered events — and how good the page was', names:['EazyDiner team','Restaurants'], noDelta:true,
+      rows:[{ label:'Share of events entered', a:86, b:14, fmt:'%' },{ label:'Full description written', a:56, b:91, fmt:'%' },{ label:'Content score out of 100', a:70, b:75 }] }
+  ],
+  staycation:[
+    { type:'flow', wide:true, title:'How we took staycations to market', steps:[
+      { h:'Validate', t:'QR interest form: name and mobile' },{ h:'Build small', t:'The event pass, plus a room' },{ h:'Source hotels', t:'Premium hotels already hosting New Year' },
+      { h:'Price the step-up', t:'Party + room for a little more' },{ h:'Get found', t:'Home section, filter on, Party + Stay tag' },{ h:'Confirm', t:'WhatsApp for booking and check-in day' }] },
+    { type:'bars', title:'Average order value', sub:'₹ per order, since 10 December', labels:['LiveTable\nevent','Other\nevents','Staycation'], series:[{ name:'₹', values:[5108,9382,18750] }], fmt:'₹', hi:2 },
+    { type:'hbar', title:'Listings by city, 24 December', sub:'68 listings', labels:['Delhi NCR','Goa','Pune','Udaipur','Chandigarh','Chennai','Other cities'], values:[23,7,7,4,4,4,19], hi:0 },
+    { type:'hbar', title:'First four sales', sub:'₹75,008 in all, by 26 December', labels:['The Orchid, Mumbai','SAYA Grand by Treat, Mumbai','Crowne Plaza Mayur Vihar','Tyde, The Park New Delhi'], values:[26054,17260,16134,15560], fmt:'₹' },
+    { type:'pairs', title:'Price for two vs usual price, 31 December', names:['Usual price','Staycation price'], noDelta:true,
+      rows:[{ label:'The Park, New Delhi · 20% off', a:20000, b:16000, fmt:'₹' },{ label:'Le Meridien, Gurgaon · 15% off', a:33040, b:28084, fmt:'₹' },{ label:'Shangri-La Eros · 13% off', a:49000, b:42500, fmt:'₹' }] },
+    { type:'donut', title:'When the listings are for', sub:'68 listings on 24 December', items:[{ label:'31 December (55)', value:81 },{ label:'24 December (6)', value:9 }] }
+  ],
+  livenotif:[
+    { type:'flow', wide:true, title:'One notification, from booking to bill', steps:[
+      { h:'25 min before', t:'Table time and “25% off waiting”, with Directions and Running late' },{ h:'During the meal', t:'Silent: the offer applies at checkout' },
+      { h:'75 min after', t:'“Check out in 2 taps to lock in 25% off”' },{ h:'After payment', t:'“You saved ₹612”, then it closes' }] },
+    { type:'bars', title:'Past habit predicts payment', sub:'Share of later bookings paid in the app, by how diners paid before', labels:['Never paid,\n3+ meals','Never paid,\n2 meals','Didn’t pay\nonly meal','Paid some,\n< half','Paid half\nor more'],
+      series:[{ name:'Paid in app', values:[27,38,49,57,79.5], labels:['27%','38%','49%','57%','71–88%'] }], fmt:'%' },
+    { type:'bars', wide:true, title:'Google bookings, 4–8 December', sub:'Notification reached the phone (568 bookings) vs did not', labels:['Visited','No-show','Cancelled','Paid in app'],
+      series:[{ name:'Did not reach a phone', values:[48.7,20.6,0.9,10.0], k:1 },{ name:'Reached the phone', values:[69.5,10.0,10.0,36.3], k:0 }], fmt:'%' },
+    { type:'bars', noDelta:true, title:'What diners tapped, and what they did', sub:'Share who visited and who paid in the app', labels:['Directions','The\nnotification','Nothing','Running\nlate'],
+      series:[{ name:'Visited', values:[85,73,67,71] },{ name:'Paid in app', values:[47,41,36,16] }], fmt:'%' },
+    { type:'hbar', title:'Payment lift, notified vs not', sub:'Percentage points', labels:['Google bookings','New users via Google','Diners who rarely pay'], values:[15.9,17.8,2.3], vlabels:['+15.9','+17.8','+2.3 ±4.2'],
+      note:'The first two groups are partly about who gets it. The third is the fairest comparison, and it isn’t proven yet.' },
+    { type:'line', title:'Diners who rarely pay: daily difference', sub:'Paid with it minus without, in points, 11–23 December', labels:['11','12','13','14','15','16','17','18','19','20','21','22','23'].map(d => d + ' Dec'),
+      values:[-2.8,9.3,14.2,-7.0,2.8,-1.5,-5.4,7.1,0.0,-5.2,-8.8,0.7,4.9], yfmt:'', maxLabels:5, note:'Most of the gain came from the first weekend, which is why a random holdout comes next.' }
+  ],
+  blinkit:[
+    { type:'flow', wide:true, title:'How the rollout ran', steps:[{ h:'Field discovery', t:'50+ dark stores' },{ h:'PRD', t:'End-to-end digitisation flow' },{ h:'Location intelligence', t:'Framework and prioritisation engine' },{ h:'FEFO storage', t:'Batch-level placement' },{ h:'Rollout', t:'10-member team, 90% of the network' }] },
+    { type:'impact', title:'What changed', sub:'After the rollout', items:[{ label:'Expiry complaints', v:76, t:'−76%' },{ label:'Variance in lost items', v:43, t:'−43%' },{ label:'GMV density', v:18, t:'+18%' },{ label:'Daily order throughput', v:7.5, t:'+7.5%' }] },
+    { type:'donut', title:'Coverage and accuracy', items:[{ label:'of 2,000+ stores digitised', value:90 },{ label:'replenishment accuracy', value:90 }] }
+  ],
+  cars24:[
+    { type:'flow', wide:true, title:'Markets I set up CRM for', steps:[{ h:'India', t:'B2C lifecycle and automation' },{ h:'Thailand', t:'CRM and GTM, set up solo' },{ h:'UAE', t:'CRM and GTM, set up solo' },{ h:'Australia', t:'CRM and GTM, set up solo' }] },
+    { type:'impact', title:'What moved', items:[{ label:'Engagement on slow-moving cars, after the pricing fix', v:39, t:'+39%' },{ label:'User growth across markets', v:10, t:'+10%' },{ label:'Test-drive bookings via the chatbot', v:4, t:'4% of all' },{ label:'C2B base converted to B2C (pilot)', v:3, t:'3%' }] }
+  ],
+  rapido:[
+    { type:'flow', wide:true, title:'The lifecycle engine', steps:[{ h:'Segment', t:'Lifecycle stage, behaviour and geography' },{ h:'New channels', t:'WhatsApp and Email, from zero' },{ h:'Trigger', t:'Behaviour- and geo-based workflows' },{ h:'Win back', t:'7,000 churned users in 2 months' }] },
+    { type:'impact', title:'What moved', sub:'Across an 80M+ user base', items:[{ label:'Transacting user reach', v:15, t:'+15%' },{ label:'Activation-to-ride conversion (relative)', v:4, t:'+4%' }] }
+  ],
+  sugar:[
+    { type:'impact', title:'What moved', sub:'Retention pod across 3 brands', items:[{ label:'Repeat-user discounts', v:23, t:'−23%' },{ label:'Average order value', v:10, t:'+10%' },{ label:'Conversion, lifecycle campaigns', v:3, t:'+3%' }] }
+  ],
+  dessic:[
+    { type:'flow', wide:true, title:'What I owned as sole founder', steps:[{ h:'Product', t:'Vegan desserts, QA process' },{ h:'Acquisition', t:'Data-driven marketing; Top Rated on LBB in 3 months' },{ h:'Reach', t:'6 college partnerships, 1L+ students' },{ h:'Supply chain', t:'Timeline controls: −14% RTO and damage' }] },
+    { type:'impact', title:'What moved', items:[{ label:'Return to origin and product damage', v:14, t:'−14%' }], note:'Annual turnover ₹37L+, Top Rated on LBB within 3 months.' }
+  ],
+  mitra:[
+    { type:'flow', wide:true, title:'The record is a by-product of the visit', steps:[{ h:'Check in', t:'Location finds the outlet; never blocks' },{ h:'Check out', t:'Who you met, outcome, lead stage' },{ h:'Follow-up', t:'A nudge, then a task' },{ h:'Friday round', t:'Next nearest unvisited outlet' },{ h:'Reports', t:'Friday and daily reports fill themselves' }] },
+    { type:'hbar', title:'How it will be judged at day 90', sub:'Targets; the first 30 days set the baseline', labels:['Visits logged the same day','Follow-ups on time','Friday reports on time','Open leads idle 7+ days'], values:[90,80,90,15], vlabels:['90%+','80%+','90%+','< 15%'] }
+  ],
+  copilot:[
+    { type:'flow', wide:true, title:'How the copilot decides', steps:[{ h:'Buyer signals', t:'Browsing and intent' },{ h:'HDBSCAN', t:'Groups buyers into personas, no preset count' },{ h:'LinUCB bandit', t:'Picks the nudge for each persona' },{ h:'Two-tower + FAISS', t:'Matches the buyer to cars in milliseconds' },{ h:'Learn', t:'Every response updates the bandit' }] }
+  ],
+  kharcha:[
+    { type:'flow', wide:true, title:'From bank SMS to your share, on the phone', steps:[{ h:'Sender check', t:'Only bank, card and UPI senders' },{ h:'Noise filter', t:'Skips promos, OTPs and dues' },{ h:'Parse', t:'Amount, account, merchant' },{ h:'Category ladder', t:'Every label shows its reason' },{ h:'Your share', t:'Splits from the real payment' },{ h:'Encrypted sync', t:'AES-256-GCM; server can’t read it' }] },
+    { type:'hbar', title:'Test results', labels:['Sample bank messages handled','Split-engine tests passing'], values:[39,12], vlabels:['39 / 39','12 / 12'], note:'The 39 messages include 10 promotions it must skip.' }
+  ],
+  scalevault:[
+    { type:'flow', wide:true, title:'The order lifecycle', steps:[{ h:'Browse', t:'Filters, brand and product pages' },{ h:'Cart', t:'Kept on the device' },{ h:'Checkout', t:'Razorpay order created on the server' },{ h:'Confirm', t:'Webhook confirms even if the tab closes' },{ h:'Fulfil', t:'Admin moves it through 8 states' }] }
+  ],
+  clearview:[
+    { type:'flow', wide:true, title:'Three ways forward at the power step', steps:[{ h:'Scan', t:'Read a prescription photo in the browser' },{ h:'Type it', t:'About a minute' },{ h:'Eye test', t:'Free, at home or in a store' }] },
+    { type:'flow', title:'The booking agent', steps:[{ h:'Confirm' },{ h:'Remind', t:'An hour before' },{ h:'Attach', t:'Power to the saved frame' },{ h:'Follow up', t:'If no order' }] }
+  ]
+};
+[...WORK, ...BUILT].forEach(c => { if (CASE_CHARTS[c.id]) c.charts = CASE_CHARTS[c.id]; });
+
 const SNAPS = [
   // Replace bg with a photo: bg:'url(photos/tennis.jpg) center/cover'
   { label:'Weekend rallies', tag:'TENNIS', w:460, bg:'#5E7A5A' },
@@ -933,6 +1227,7 @@ function pdp(id){
       <p>${md(p.sub || '')}</p>
       ${p.scope ? `<div class="spec" style="margin-top:14px"><div><span>Scope</span><b>${md(p.scope)}</b></div><div><span>Outcome</span><b>${md(p.outcome)}</b></div><div><span>Brand</span><b>${esc(p.brand)}</b></div><div><span>Department</span><b>${esc(DEPTS[p.dept])}</b></div></div>` : ''}
       ${p.metrics && p.metrics.length ? `<h5>Best results</h5><div class="offers">${p.metrics.slice(0, 6).map(m => `<div><b>${esc(m.num)}</b><span>${esc(m.label)}</span></div>`).join('')}</div>` : ''}
+      ${p.charts && p.charts.length ? `<h5>Results in charts</h5>${CH.render(p.charts)}` : ''}
       ${story ? `<h5 id="full">The full story</h5><ul class="story" style="${depth === 'full' ? '' : 'max-height:260px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent)'}">${story}</ul>${depth === 'full' ? '' : '<button data-depth="full" style="color:var(--pink);font-weight:800;margin-top:8px">READ THE FULL CASE ›</button>'}` : ''}
     </div></div></div>
   ${sim.length ? `<h2 class="sec-t">Similar products</h2><div class="sim">${sim.map(card).join('')}</div>` : ''}
@@ -971,7 +1266,7 @@ function route(){
   else if (a === 'contact') html = contactView();
   else if (a === 'bag') html = bagView(b === 'details' ? 1 : b === 'done' ? 2 : 0);
   else html = home();
-  const app = $('#app'); app.innerHTML = html; app.animate([{ opacity:0, transform:'translateY(10px)' }, { opacity:1, transform:'none' }], { duration:600, easing:'cubic-bezier(.22,1,.36,1)' });
+  const app = $('#app'); app.innerHTML = html; CH.animate(app); app.animate([{ opacity:0, transform:'translateY(10px)' }, { opacity:1, transform:'none' }], { duration:600, easing:'cubic-bezier(.22,1,.36,1)' });
   document.querySelectorAll('[data-nav]').forEach(x => x.classList.toggle('on', x.dataset.nav === dept));
   document.body.classList.toggle('pad', a === 'p' || a === 'c' || a === 'search');
   hydrateLogos(app); if (!a) startSlider(); reveal(app);
@@ -1005,7 +1300,7 @@ document.addEventListener('click', e => {
   const rm = t.closest('[data-rm]'); if (rm){ bag = bag.filter(x => x !== rm.dataset.rm); ls.set('ps_bag', bag); document.getElementById('hdMe').src = ME_PHOTO;
 badges(); route(); return; }
   const go = t.closest('[data-go]'); if (go){ location.hash = go.dataset.go; return; }
-  const dp = t.closest('[data-depth]'); if (dp){ e.preventDefault(); depth = dp.dataset.depth; const y = scrollY; const id = location.hash.split('/')[2]; $('#app').innerHTML = pdp(id); hydrateLogos($('#app')); scrollTo(0, y); if (depth === 'full') $('#full') && $('#full').scrollIntoView({ behavior:'smooth', block:'start' }); return; }
+  const dp = t.closest('[data-depth]'); if (dp){ e.preventDefault(); depth = dp.dataset.depth; const y = scrollY; const id = location.hash.split('/')[2]; $('#app').innerHTML = pdp(id); CH.animate($('#app')); hydrateLogos($('#app')); scrollTo(0, y); if (depth === 'full') $('#full') && $('#full').scrollIntoView({ behavior:'smooth', block:'start' }); return; }
   const pr = t.closest('[data-proto]'); if (pr){ const p = P(location.hash.split('/')[2]); const u = p.proto || p.link.url; track('prototype_open', { item:p.id }); open(u, '_blank', 'noopener'); return; }
   const dk = t.closest('[data-deck]'); if (dk){ const p = P(location.hash.split('/')[2]); track('deck_open', { item:p.id }); (window.openDeck && openDeck(p.deck, p.title)) || open(p.deck, '_blank', 'noopener'); return; }
   const z = t.closest('.gal .g'); if (z){ const im = z.querySelector('img'); if (im){ $('#zoom img').src = im.src; $('#zoom').classList.add('on'); } return; }
