@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>prakhar.style — Prakhar Gupta, Product & Growth</title>
+<title>Prakhar Gupta · Product Manager | Portfolio (Myntra edition)</title><link rel="icon" type="image/png" sizes="32x32" href="icons/myntra-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/myntra-192.png"><link rel="apple-touch-icon" href="icons/myntra-180.png">
 <meta name="description" content="Prakhar Gupta's portfolio as a fashion store: browse work, products he built and case studies like a catalogue.">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LZD5J1HCC9"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LZD5J1HCC9');</script>
@@ -518,7 +518,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 <main class="wrap" id="app"></main>
 <footer class="ft"><div class="wrap">
   <div><b>Explore</b><a href="#/c/work">Work</a><a href="#/c/built">Built by me</a><a href="#/c/case">Cases</a><a href="#/c/research">Research</a></div>
-  <div><b>Other versions</b><a href="./">The main portfolio</a><a href="amazon.html">Amazon-style version</a></div>
+  <div><b>Other versions</b><a href="./">The main portfolio</a><a href="amazon.html">Amazon-style version</a><a href="ourshopee.html">OurShopee-style version</a></div>
   <div><b>Contact</b><a href="mailto:prakhar1997g@gmail.com" data-ev="contact_click">prakhar1997g@gmail.com</a><a href="https://linkedin.com/in/gupta-prakhar" target="_blank" rel="noopener">LinkedIn</a></div>
   <div style="max-width:320px"><b>About this page</b>A portfolio laid out like an Indian fashion store, for fun. Prices are outcomes; nothing here is for sale. Screens marked sample data use made-up names and numbers. Not affiliated with any store.</div>
 </div></footer>
@@ -1253,6 +1253,10 @@ function bagView(step){
 }
 
 /* ══════════ ROUTER ══════════ */
+const BASE_TITLE = document.title;
+function setTitle(id, dept){ const p = id && P(id);
+  document.title = p ? `${p.name || p.title}${p.brand ? ' · ' + p.brand : ''} | Prakhar Gupta` : dept && DEPTS[dept] ? `${DEPTS[dept]} | Prakhar Gupta` : BASE_TITLE; }
+
 let slTimer;
 function route(){
   clearInterval(slTimer);
@@ -1266,7 +1270,7 @@ function route(){
   else if (a === 'contact') html = contactView();
   else if (a === 'bag') html = bagView(b === 'details' ? 1 : b === 'done' ? 2 : 0);
   else html = home();
-  const app = $('#app'); app.innerHTML = html; CH.animate(app); app.animate([{ opacity:0, transform:'translateY(10px)' }, { opacity:1, transform:'none' }], { duration:600, easing:'cubic-bezier(.22,1,.36,1)' });
+  const app = $('#app'); app.innerHTML = html; setTitle(a === 'p' ? b : null, a === 'c' ? b : null); CH.animate(app); app.animate([{ opacity:0, transform:'translateY(10px)' }, { opacity:1, transform:'none' }], { duration:600, easing:'cubic-bezier(.22,1,.36,1)' });
   document.querySelectorAll('[data-nav]').forEach(x => x.classList.toggle('on', x.dataset.nav === dept));
   document.body.classList.toggle('pad', a === 'p' || a === 'c' || a === 'search');
   hydrateLogos(app); if (!a) startSlider(); reveal(app);
